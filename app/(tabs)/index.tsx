@@ -1,98 +1,228 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet, View, Text } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
+    <LinearGradient
+      colors={['#fff9c4', '#b2ff59']}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 0, y: 1 }}
+      style={{ flex: 1 }}
+    >
+      <View style={styles.container}>
+        <View style={styles.ctu}>
+          <Image
+            source={require('@/assets/images/ctulogo.png')}
+            style={styles.ctulogo}
+          />
+         <View style={styles.textContainer}>
+            <Text style={styles.title1}>Republic of the Philippines</Text>
+            <Text style={styles.title2}>CEBU TECHNOLOGICAL</Text>
+            <Text style={styles.title3}>UNIVERSITY</Text>
+          </View>
+          </View>
+          <View style={styles.asean}>
+          <Image
+            source={require('@/assets/images/aseanlogo.png')}
+            style={styles.aseanlogo}
+          />
+          <View style={styles.textContainer}>
+            <Text style={styles.title4}>
+            <Text style={{ fontWeight: 'bold' }}>Main Campus: </Text> M.J Cuenco Avenue</Text>
+            <Text style={styles.title5}>corner R. Palma St.Cebu City.</Text>
+          </View>
+          </View>
+          <Image 
+            source={require('@/assets/images/idpicture.jpg')}
+            style={styles.idpicture}
             />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
-
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+            <Image 
+            source={require('@/assets/images/signature.png')}
+            style={styles.signature}
+            />
+            <Text style={styles.name}>ROERTO  T.  VENDER</Text>
+            <Text style={styles.course}>BSIT</Text>
+            <Text style={styles.line}></Text>
+            <Text style={styles.Course}>COURSE</Text>
+            <Text style={styles.id}>ID No.: <Text style={{ fontWeight: 'bold' }}>1351116</Text></Text>
+            <Image 
+            source={require('@/assets/images/ctupicture.png')}
+            style={styles.ctupicture}
+            />
+            <Image 
+            source={require('@/assets/images/cert.png')}
+            style={styles.cert}
+            />
+            <Image 
+            source={require('@/assets/images/logos.png')}
+            style={styles.logos}
+            />
+            <Image 
+            source={require('@/assets/images/cert.png')}
+            style={styles.cert}
+            />
+            </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: {
+    flex: 1,
+    paddingTop: 20,
     alignItems: 'center',
-    gap: 8,
+    marginLeft: -50,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+
+  ctu: {
+    flexDirection: 'row',
+    alignItems: 'center', 
+    gap: 15,
+    
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+
+  ctulogo: {
+    width: 60,
+    height: 60,
+
+    },
+
+  asean: {
+    flexDirection: 'row',
+    alignItems: 'center', 
+
+   }, 
+
+    
+   
+
+  textContainer: {
+    flexDirection: 'column',
+    
+    
+
   },
+
+  title1: {
+    fontSize: 15,
+    marginBottom: -4,
+    marginTop: 10,
+    
+  },
+
+  title2: {
+    fontSize: 20,
+    marginBottom: -8,
+    fontWeight: 'bold',
+    fontFamily: 'Roboto',
+    
+  },
+
+  title3: {
+  fontSize: 20,
+  fontWeight: 'bold',
+  fontFamily: 'Roboto',
+ 
+  },
+
+  aseanlogo: {
+    width: 50,
+    height: 50,
+    marginLeft: 30,
+    
+   
+    },
+
+  title4: {
+  fontSize: 15,
+  marginLeft: 20,
+  marginTop: -12,
+ 
+ 
+  },
+  title5: {
+  fontSize: 15,
+  marginLeft: 20,
+
+
+ 
+  },
+
+  idpicture: {
+  width: 180,
+  height: 280,
+  borderWidth: 2,
+  borderColor: 'black',
+  marginLeft: 40,
+  marginTop: 40,
+},
+
+signature:{
+  width: 150,
+  height: 50,
+  marginLeft: 50,
+  marginTop: 20,
+},
+
+name:{
+  fontSize: 25,
+  fontWeight: 'bold',
+  marginLeft: 40,
+
+},
+
+course:{
+  fontSize: 20,
+  marginLeft: 40,
+
+},
+
+line:{
+  width: 250,
+  height: 2,
+  backgroundColor: 'black',
+  marginLeft: 40,
+},
+
+Course:{
+  fontSize: 15,
+  marginLeft: 40,
+},
+
+id:{
+  fontSize: 20,
+  marginRight: 60,
+},
+
+ctupicture:{
+  width: 400,
+  height: 150,
+  marginLeft: 35,
+  marginTop: 20,
+},
+
+logos:{
+  width: 250,
+  height: 130,
+  marginLeft: 210,
+  position: 'absolute',
+  top: 670,
+
+},
+
+cert:{
+  width: 100,
+  height: 50,
+  marginLeft: 300,
+  marginBottom: -130,
+  
+},
+
+
+
+
+
 });
